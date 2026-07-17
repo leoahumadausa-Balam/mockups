@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prototipo Final Bike Orange</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+        :root {
+            --bg-body: #0b0f19;
+            --bg-phone: #0f172a;
+            --phone-border: #1e293b;
+            
+            --color-orange-start: #ff5a36;
+            --color-orange-end: #ff8a5c;
+            --color-blue-start: #00b4db;
+            --color-blue-end: #0083b0;
+            --color-green-start: #11998e;
+            --color-green-end: #38ef7d;
+            
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            
+            --glass-bg: rgba(30, 41, 59, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--bg-body);
+            background-image: 
+                radial-gradient(at 30% 20%, rgba(255, 90, 54, 0.06) 0px, transparent 40%),
+                radial-gradient(at 70% 80%, rgba(0, 180, 219, 0.06) 0px, transparent 40%);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .phone-mockup {
+            width: 320px;
+            height: 640px;
+            background-color: var(--bg-phone);
+            border: 10px solid var(--phone-border);
+            border-radius: 44px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6),
+                        0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+            color: var(--text-primary);
+        }
+
+        /* Barra de Estado Móvil */
+        .status-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 24px;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 12px;
+            font-weight: 600;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .status-icons {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .home-indicator {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 110px;
+            height: 4px;
+            background-color: rgba(255, 255, 255, 0.3);
+            border-radius: 2px;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        /* Navegación por Pantallas */
+        .screens-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--bg-phone);
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
+            transform: translateX(100%);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .screen.active {
+            transform: translateX(0);
+            opacity: 1;
+            pointer-events: auto;
+            z-index: 2;
+        }
+
+        .screen.hidden-left {
+            transform: translateX(-100%);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Botón Atrás */
+        .back-btn {
+            position: absolute;
+            left: 16px;
+            top: 44px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            z-index: 12;
+            padding: 0;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        .back-btn:active {
+            transform: scale(0.95);
+        }
+
+        .back-btn-dark {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+        }
+
+        .header {
+            color: white;
+            padding: 48px 20px 24px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Paletas de Colores */
+        .header-main {
+            background: linear-gradient(135deg, var(--color-orange-start), var(--color-orange-end));
+        }
+
+        .header-turista {
+            background: linear-gradient(135deg, var(--color-blue-start), var(--color-blue-end));
+        }
+
+        .header-local {
+            background: linear-gradient(135deg, var(--color-green-start), var(--color-green-end));
+        }
+
+        .content {
+            padding: 24px 20px 32px;
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            scrollbar-width: none;
+        }
+
+        .content::-webkit-scrollbar {
+            display: none;
+        }
+
+        .content h3 {
+            margin: 0 0 4px 0;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: -0.2px;
+        }
+
+        .btn-profile {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 16px;
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-profile:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-profile:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .route-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 16px;
+            border-radius: 16px;
+            border-left: 5px solid var(--color-orange-start);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+        }
+
+        .route-card:hover {
+            transform: translateX(4px);
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+        }
+
+        .route-card h4 {
+            margin: 0 0 6px 0;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: -0.1px;
+        }
+
+        .route-card small {
+            font-size: 12px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Mapa moderno */
+        .map-placeholder {
+            height: 120px;
+            background-color: #1e293b;
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--glass-border);
+            background-image: 
+                radial-gradient(rgba(255,255,255,0.08) 1px, transparent 0),
+                linear-gradient(rgba(255,255,255,0.04) 1px, transparent 0),
+                linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 0);
+            background-size: 8px 8px, 20px 20px, 20px 20px;
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .map-placeholder:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: scale(1.01);
+        }
+
+        .map-placeholder::before {
+            content: '';
+            position: absolute;
+            width: 140px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--color-blue-start), transparent);
+            transform: rotate(-15deg);
+            top: 50%;
+            left: 20%;
+            border-radius: 2px;
+            box-shadow: 0 0 10px var(--color-blue-start);
+        }
+
+        .map-placeholder::after {
+            content: '📍';
+            position: absolute;
+            font-size: 20px;
+            top: 35%;
+            left: 55%;
+            animation: bounce-pin 2s infinite ease-in-out;
+        }
+
+        @keyframes bounce-pin {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .map-label {
+            z-index: 2;
+            background: rgba(15, 23, 42, 0.85);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            border: 1px solid var(--glass-border);
+            color: var(--color-blue-start);
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            pointer-events: none;
+        }
+
+        /* Banner de Puntos */
+        .points-badge {
+            background: linear-gradient(135deg, rgba(17, 153, 142, 0.1), rgba(56, 239, 125, 0.15));
+            border: 1px solid rgba(56, 239, 125, 0.25);
+            color: #38ef7d;
+            padding: 12px;
+            border-radius: 14px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(56, 239, 125, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 4px;
+            animation: pulse-glow 2s infinite alternate;
+        }
+
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 4px 15px rgba(56, 239, 125, 0.05); }
+            100% { box-shadow: 0 4px 15px rgba(56, 239, 125, 0.2); }
+        }
+
+        /* Pantalla Completada */
+        .content-completed {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 48px 20px 32px;
+            gap: 12px;
+            position: relative;
+        }
+
+        .trophy-container {
+            width: 120px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+            filter: drop-shadow(0 10px 20px rgba(255, 226, 89, 0.25));
+            animation: float-trophy 3s infinite ease-in-out;
+        }
+
+        @keyframes float-trophy {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .trophy-svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .title-completed {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle-completed {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin: 0 0 10px 0;
+            line-height: 1.4;
+            max-width: 220px;
+        }
+
+        .points-completed-container {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            font-family: inherit;
+            font-weight: 800;
+            margin: 10px 0;
+            background: linear-gradient(135deg, var(--color-orange-start), var(--color-orange-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 10px rgba(255, 90, 54, 0.25));
+        }
+
+        .points-plus {
+            font-size: 32px;
+            margin-right: 2px;
+        }
+
+        .points-val {
+            font-size: 64px;
+            line-height: 1;
+        }
+
+        .points-label-completed {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 0 0 15px 0;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .btn-completed {
+            width: 100%;
+            background: linear-gradient(135deg, var(--color-orange-start), var(--color-orange-end));
+            color: white;
+            border: none;
+            box-shadow: 0 8px 20px rgba(255, 90, 54, 0.3);
+            margin-top: 10px;
+        }
+
+        .btn-completed:hover {
+            transform: translateY(-2px);
+        }
+
+        .sync-footer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-top: 15px;
+        }
+
+        .sync-dot {
+            width: 6px;
+            height: 6px;
+            background-color: var(--color-orange-start);
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px var(--color-orange-start);
+            animation: pulse-dot 1.5s infinite alternate;
+        }
+
+        @keyframes pulse-dot {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            100% { transform: scale(1.3); opacity: 1; box-shadow: 0 0 12px var(--color-orange-start); }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Contenedor del Teléfono Único -->
+    <div class="phone-mockup">
+        <!-- Barra de Estado Móvil -->
+        <div class="status-bar">
+            <span>9:41</span>
+            <div class="status-icons">
+                <svg width="15" height="12" viewBox="0 0 17 12"><rect x="0" y="9" width="2" height="3" rx="0.5" fill="currentColor"/><rect x="4" y="7" width="2" height="5" rx="0.5" fill="currentColor"/><rect x="8" y="4" width="2" height="8" rx="0.5" fill="currentColor"/><rect x="12" y="1" width="2" height="11" rx="0.5" fill="currentColor"/></svg>
+                <svg width="14" height="12" viewBox="0 0 16 12"><path d="M8 12a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm-4.5-5a6.5 6.5 0 0 1 9 0 .5.5 0 0 1-.7.7 5.5 5.5 0 0 0-7.6 0 .5.5 0 0 1-.7-.7zm-3-3a10.5 10.5 0 0 1 15 0 .5.5 0 0 1-.7.7 9.5 9.5 0 0 0-13.6 0 .5.5 0 0 1-.7-.7z" fill="currentColor"/></svg>
+                <svg width="22" height="12" viewBox="0 0 24 12"><rect x="1" y="1" width="18" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="3" width="11" height="6" rx="1.5" fill="currentColor"/><path d="M21 4v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+        </div>
+
+        <!-- Contenedor de Pantallas -->
+        <div class="screens-container">
+            
+            <!-- 1. Pantalla Inicio -->
+            <div id="inicio" class="screen active">
+                <div class="header header-main">
+                    <h1>Bike Orange</h1>
+                </div>
+                <div class="content">
+                    <h3>¿Qué buscas hoy?</h3>
+                    <button class="btn-profile" onclick="goToScreen('turista')">🚴 Soy Turista</button>
+                    <button class="btn-profile" style="background: linear-gradient(135deg, var(--color-orange-start), var(--color-orange-end)); color: white; border: none; box-shadow: 0 4px 14px rgba(255, 90, 54, 0.3);" onclick="goToScreen('local')">🏙️ Soy Local</button>
+                </div>
+            </div>
+
+            <!-- 2. Pantalla Turista (Azul) -->
+            <div id="turista" class="screen">
+                <div class="header header-turista">
+                    <button class="back-btn" onclick="goBack()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                    </button>
+                    <h1>Modo Turista</h1>
+                </div>
+                <div class="content">
+                    <div class="map-placeholder" onclick="showAchievement('Ruta Turística', '✓', 'Tour Completado', false)">
+                        <span class="map-label">Mapa</span>
+                    </div>
+                    <div class="route-card" style="border-color: var(--color-blue-start)" onclick="showAchievement('el Cerro San Cristóbal', '✓', 'Lugar Visitado', false)">
+                        <h4>Cerro San Cristóbal</h4>
+                        <small>🎧 Audioguía GPS Activa</small>
+                    </div>
+                    <div class="route-card" style="border-color: var(--color-blue-start)" onclick="showAchievement('el Palacio La Moneda', '✓', 'Lugar Visitado', false)">
+                        <h4>Palacio La Moneda</h4>
+                        <small>🎧 Audioguía 3 idiomas</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Pantalla Local (Verde) -->
+            <div id="local" class="screen">
+                <div class="header header-local">
+                    <button class="back-btn" onclick="goBack()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                    </button>
+                    <h1>Modo Local</h1>
+                </div>
+                <div class="content">
+                    <div class="points-badge">
+                        <span>🏆 1,450 pts | Ranking #12</span>
+                    </div>
+                    <div class="route-card" style="border-color: var(--color-green-start)" onclick="showAchievement('los Murales San Miguel', '+300', 'Puntos de Explorador', true)">
+                        <h4>Murales San Miguel</h4>
+                        <small style="color: var(--color-green-end)">+300 pts</small>
+                    </div>
+                    <div class="route-card" style="border-color: var(--color-green-start)" onclick="showAchievement('los Cafés Barrio Italia', '+500', 'Puntos de Explorador', true)">
+                        <h4>Cafés Barrio Italia</h4>
+                        <small style="color: var(--color-green-end)">+500 pts</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Pantalla Ruta Completada -->
+            <div id="completada" class="screen">
+                <div class="content content-completed">
+                    <button class="back-btn back-btn-dark" onclick="goBack()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                    </button>
+                    <!-- Trofeo SVG Dorado -->
+                    <div class="trophy-container">
+                        <svg class="trophy-svg" viewBox="0 0 100 100">
+                            <defs>
+                                <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#ffe259" />
+                                    <stop offset="100%" stop-color="#ffa751" />
+                                </linearGradient>
+                                <linearGradient id="gold-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#ffa751" />
+                                    <stop offset="100%" stop-color="#e58e26" />
+                                </linearGradient>
+                            </defs>
+                            <!-- Base / Stand -->
+                            <path d="M30 75 h40 v6 a4 4 0 0 1 -4 4 h-32 a4 4 0 0 1 -4 -4 z" fill="#782c59" />
+                            <rect x="38" y="75" width="24" height="2" fill="#581c3f" />
+                            <rect x="42" y="65" width="16" height="10" fill="url(#gold-dark)" />
+                            <!-- Placa -->
+                            <rect x="44" y="78" width="12" height="4" rx="1" fill="#ffe259" />
+                            <!-- Copa -->
+                            <path d="M30 30 c0 20, 10 35, 20 35 s20 -15, 20 -35 z" fill="url(#gold-grad)" />
+                            <!-- Tallo -->
+                            <path d="M46 60 h8 v6 h-8 z" fill="url(#gold-dark)" />
+                            <!-- Orejas/Asas -->
+                            <path d="M30 35 h-5 c-5 0, -5 12, 0 12 h5" fill="none" stroke="url(#gold-grad)" stroke-width="4" stroke-linecap="round" />
+                            <path d="M70 35 h5 c5 0, 5 12, 0 12 h-5" fill="none" stroke="url(#gold-grad)" stroke-width="4" stroke-linecap="round" />
+                            <!-- Destellos de estrellas -->
+                            <path d="M28 22 l2 2 l2 -2 l-2 -2 z" fill="#fff" />
+                            <path d="M72 25 l1.5 1.5 l1.5 -1.5 l-1.5 -1.5 z" fill="#fff" />
+                        </svg>
+                    </div>
+
+                    <h2 class="title-completed">¡Ruta Completada!</h2>
+                    <p class="subtitle-completed">Descubriste los Murales de San Miguel</p>
+                    
+                    <div class="points-completed-container">
+                        <span class="points-plus">+</span>
+                        <span class="points-val">300</span>
+                    </div>
+                    
+                    <p class="points-label-completed">Puntos de Explorador</p>
+                    
+                    <button class="btn-profile btn-completed" onclick="claimPoints()">Reclamar Puntos y Ver Ranking</button>
+                    
+                    <div class="sync-footer">
+                        <span class="sync-dot"></span>
+                        <span>Sincronizando con Smartwatch...</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Indicador de Inicio de Teléfono -->
+        <div class="home-indicator"></div>
+    </div>
+
+    <!-- Script de Navegación -->
+    <script>
+        let screenHistory = ['inicio'];
+
+        function goToScreen(screenId) {
+            const currentScreenId = screenHistory[screenHistory.length - 1];
+            if (currentScreenId === screenId) return;
+
+            const currentScreen = document.getElementById(currentScreenId);
+            const nextScreen = document.getElementById(screenId);
+
+            if (currentScreen && nextScreen) {
+                nextScreen.classList.remove('hidden-left');
+                currentScreen.classList.remove('active');
+                currentScreen.classList.add('hidden-left');
+                nextScreen.classList.add('active');
+                screenHistory.push(screenId);
+            }
+        }
+
+        function goBack() {
+            if (screenHistory.length <= 1) return;
+
+            const currentScreenId = screenHistory.pop();
+            const prevScreenId = screenHistory[screenHistory.length - 1];
+
+            const currentScreen = document.getElementById(currentScreenId);
+            const prevScreen = document.getElementById(prevScreenId);
+
+            if (currentScreen && prevScreen) {
+                currentScreen.classList.remove('active');
+                prevScreen.classList.remove('hidden-left');
+                prevScreen.classList.add('active');
+            }
+        }
+
+        function showAchievement(routeTitle, value, label, isLocal) {
+            // Actualiza el subtítulo descriptivo
+            document.querySelector('.subtitle-completed').textContent = `Descubriste ${routeTitle}`;
+            
+            // Actualiza el valor central de forma limpia (+300, +500 o ✓)
+            const pointsContainer = document.querySelector('.points-completed-container');
+            const syncDot = document.querySelector('.sync-dot');
+            const syncFooter = document.querySelector('.sync-footer');
+            
+            if (value.startsWith('+')) {
+                pointsContainer.innerHTML = `<span class="points-plus">+</span><span class="points-val">${value.slice(1)}</span>`;
+                // Restauramos degradado coral para puntos locales
+                pointsContainer.style.background = 'linear-gradient(135deg, var(--color-orange-start), var(--color-orange-end))';
+                pointsContainer.style.webkitBackgroundClip = 'text';
+                pointsContainer.style.webkitTextFillColor = 'transparent';
+                
+                // Color naranja para el indicador de sincronización
+                syncDot.style.backgroundColor = 'var(--color-orange-start)';
+                syncDot.style.boxShadow = '0 0 8px var(--color-orange-start)';
+                syncFooter.style.display = 'flex';
+            } else {
+                pointsContainer.innerHTML = `<span class="points-val">${value}</span>`;
+                // Usamos degradado azul/cian para logros de turistas (no competitivo)
+                pointsContainer.style.background = 'linear-gradient(135deg, var(--color-blue-start), var(--color-blue-end))';
+                pointsContainer.style.webkitBackgroundClip = 'text';
+                pointsContainer.style.webkitTextFillColor = 'transparent';
+                
+                // Color azul para el indicador de sincronización (o lo ocultamos si no aplica)
+                syncDot.style.backgroundColor = 'var(--color-blue-start)';
+                syncDot.style.boxShadow = '0 0 8px var(--color-blue-start)';
+                syncFooter.style.display = 'flex';
+            }
+            
+            // Actualiza la etiqueta inferior
+            document.querySelector('.points-label-completed').textContent = label;
+            
+            // Configura el botón principal de acuerdo al rol
+            const actionBtn = document.querySelector('.btn-completed');
+            if (isLocal) {
+                actionBtn.textContent = 'Reclamar Puntos y Ver Ranking';
+                actionBtn.setAttribute('onclick', 'claimPoints()');
+                // Botón color naranja
+                actionBtn.style.background = 'linear-gradient(135deg, var(--color-orange-start), var(--color-orange-end))';
+                actionBtn.style.boxShadow = '0 8px 20px rgba(255, 90, 54, 0.3)';
+            } else {
+                actionBtn.textContent = 'Volver a Modo Turista';
+                actionBtn.setAttribute('onclick', 'goBackToTurista()');
+                // Botón color azul/turista
+                actionBtn.style.background = 'linear-gradient(135deg, var(--color-blue-start), var(--color-blue-end))';
+                actionBtn.style.boxShadow = '0 8px 20px rgba(0, 180, 219, 0.3)';
+            }
+            
+            goToScreen('completada');
+        }
+
+        function claimPoints() {
+            const currentScreen = document.getElementById('completada');
+            const nextScreen = document.getElementById('local');
+            const homeScreen = document.getElementById('inicio');
+            const turistaScreen = document.getElementById('turista');
+            
+            currentScreen.classList.remove('active');
+            turistaScreen.classList.remove('active', 'hidden-left');
+            
+            homeScreen.classList.remove('active');
+            homeScreen.classList.add('hidden-left');
+            
+            nextScreen.classList.remove('hidden-left');
+            nextScreen.classList.add('active');
+            
+            screenHistory = ['inicio', 'local'];
+        }
+
+        function goBackToTurista() {
+            const currentScreen = document.getElementById('completada');
+            const nextScreen = document.getElementById('turista');
+            const homeScreen = document.getElementById('inicio');
+            const localScreen = document.getElementById('local');
+            
+            currentScreen.classList.remove('active');
+            localScreen.classList.remove('active', 'hidden-left');
+            
+            homeScreen.classList.remove('active');
+            homeScreen.classList.add('hidden-left');
+            
+            nextScreen.classList.remove('hidden-left');
+            nextScreen.classList.add('active');
+            
+            screenHistory = ['inicio', 'turista'];
+        }
+    </script>
+
+</body>
+
+</html>
