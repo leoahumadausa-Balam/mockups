@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holding Triple A - Sistema de Asistencia</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            /* Azul corporativo */
+            --secondary: #f3f4f6;
+            --text: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            display: flex;
+            height: 100vh;
+            background-color: var(--secondary);
+            color: var(--text);
+        }
+
+        /* Menú Lateral */
+        .sidebar {
+            width: 250px;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            font-size: 22px;
+            font-weight: bold;
+            border-bottom: 1px solid #3b82f6;
+            text-align: center;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            color: white;
+            padding: 15px 20px;
+            text-align: left;
+            font-size: 16px;
+            cursor: pointer;
+            border-bottom: 1px solid #2563eb;
+            transition: 0.3s;
+        }
+
+        .nav-btn:hover,
+        .nav-btn.active {
+            background-color: #3b82f6;
+        }
+
+        /* Contenido Principal */
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .screen {
+            display: none;
+            /* Ocultas por defecto */
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .screen.active {
+            display: block;
+            /* Solo la activa se ve */
+        }
+
+        h2 {
+            margin-top: 0;
+            color: var(--primary);
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 10px;
+        }
+
+        /* Controles GUI (TextBox, ComboBox, etc) */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="date"],
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        button.btn-submit {
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button.btn-submit:hover {
+            background-color: #1e40af;
+        }
+
+        /* DataGrid (Tablas) */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        /* Login Especial */
+        #pantalla-login {
+            max-width: 400px;
+            margin: 50px auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Menú Lateral -->
+    <div class="sidebar" id="menu-lateral" style="display: none;">
+        <div class="sidebar-header">🏢 Holding Triple A</div>
+        <button class="nav-btn active" onclick="cambiarPantalla('pantalla-dashboard', this)">📊 Dashboard
+            Central</button>
+        <button class="nav-btn" onclick="cambiarPantalla('pantalla-crear', this)">👤 Ingreso de Empleados</button>
+        <button class="nav-btn" onclick="cambiarPantalla('pantalla-demo', this)">📈 Reporte Demográfico</button>
+        <button class="nav-btn" onclick="cambiarPantalla('pantalla-asistencia', this)">⏱️ Reporte Asistencia</button>
+        <button class="nav-btn" onclick="cerrarSesion()" style="margin-top: auto; background-color: #b91c1c;">🚪 Cerrar
+            Sesión</button>
+    </div>
+
+    <!-- Contenedor de Pantallas -->
+    <div class="main-content">
+
+        <!-- 1. PANTALLA LOGIN -->
+        <div id="pantalla-login" class="screen active">
+            <h2 style="text-align: center;">Acceso al Sistema</h2>
+            <div class="form-group">
+                <label>Usuario (RUT):</label>
+                <input type="text" placeholder="Ej: 12345678-9">
+            </div>
+            <div class="form-group">
+                <label>Contraseña:</label>
+                <input type="password" placeholder="******">
+            </div>
+            <div class="form-group">
+                <input type="checkbox" id="recordar"> <label for="recordar" style="display: inline;">Recordar
+                    credenciales</label>
+            </div>
+            <button class="btn-submit" style="width: 100%;" onclick="iniciarSesion()">Ingresar al Sistema</button>
+        </div>
+
+        <!-- 2. PANTALLA DASHBOARD -->
+        <div id="pantalla-dashboard" class="screen">
+            <h2>Resumen Consolidado - Holding Triple A</h2>
+            <p>Bienvenido al panel de control gerencial.</p>
+            <div style="display: flex; gap: 20px; margin-top: 20px;">
+                <div style="background: #e0f2fe; padding: 20px; border-radius: 8px; flex: 1; text-align: center;">
+                    <h3>Total Empleados Holding</h3>
+                    <p style="font-size: 32px; font-weight: bold; color: var(--primary); margin: 0;">1,245</p>
+                </div>
+                <div style="background: #dcfce7; padding: 20px; border-radius: 8px; flex: 1; text-align: center;">
+                    <h3>Empresas Activas</h3>
+                    <p style="font-size: 32px; font-weight: bold; color: #166534; margin: 0;">4</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. PANTALLA INGRESO DE USUARIOS -->
+        <div id="pantalla-crear" class="screen">
+            <h2>Ingreso de Nuevo Empleado</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                <div class="form-group">
+                    <label>Nombres Completos (TextBox):</label>
+                    <input type="text" placeholder="Nombres del trabajador">
+                </div>
+                <div class="form-group">
+                    <label>RUT (TextBox):</label>
+                    <input type="text" placeholder="Ej: 11222333-4">
+                </div>
+                <div class="form-group">
+                    <label>Asignar Empresa (ComboBox Restrictivo):</label>
+                    <select>
+                        <option>-- Seleccione Empresa Única --</option>
+                        <option>Constructora Alfa</option>
+                        <option>Inmobiliaria Beta</option>
+                        <option>Transportes Gamma</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Comuna (ComboBox Restrictivo):</label>
+                    <select>
+                        <option>-- Seleccione Comuna --</option>
+                        <option>Santiago Centro</option>
+                        <option>Providencia</option>
+                        <option>Maipú</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Estado Civil (ComboBox Restrictivo):</label>
+                    <select>
+                        <option>Soltero/a</option>
+                        <option>Casado/a</option>
+                        <option>Viudo/a</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Fecha de Contratación (DatePicker):</label>
+                    <input type="date">
+                </div>
+            </div>
+            <button class="btn-submit">Guardar Registro en Base de Datos</button>
+        </div>
+
+        <!-- 4. PANTALLA REPORTE DEMOGRÁFICO -->
+        <div id="pantalla-demo" class="screen">
+            <h2>Reporte Demográfico por Empresa</h2>
+            <div class="form-group" style="width: 50%;">
+                <label>Filtrar por Empresa:</label>
+                <select>
+                    <option>Constructora Alfa</option>
+                    <option>Inmobiliaria Beta</option>
+                </select>
+                <button class="btn-submit" style="margin-top: 10px;">Generar Reporte (DataGrid)</button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Estado Civil</th>
+                        <th>Comuna</th>
+                        <th>Cantidad de Empleados</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Casado/a</td>
+                        <td>Maipú</td>
+                        <td>145</td>
+                    </tr>
+                    <tr>
+                        <td>Soltero/a</td>
+                        <td>Santiago Centro</td>
+                        <td>89</td>
+                    </tr>
+                    <tr>
+                        <td>Casado/a</td>
+                        <td>Providencia</td>
+                        <td>34</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 5. PANTALLA REPORTE ASISTENCIA -->
+        <div id="pantalla-asistencia" class="screen">
+            <h2>Registro de Asistencia Detallado</h2>
+            <div style="display: flex; gap: 15px; align-items: end;">
+                <div class="form-group" style="flex: 1;">
+                    <label>Empresa:</label>
+                    <select>
+                        <option>Transportes Gamma</option>
+                    </select>
+                </div>
+                <div class="form-group" style="flex: 1;">
+                    <label>Empleado (Opcional):</label>
+                    <input type="text" placeholder="Buscar por RUT...">
+                </div>
+                <div class="form-group">
+                    <button class="btn-submit">Filtrar Asistencia</button>
+                </div>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>RUT Empleado</th>
+                        <th>Nombre</th>
+                        <th>Fecha</th>
+                        <th>Hora Entrada</th>
+                        <th>Hora Salida</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>15.444.333-2</td>
+                        <td>Juan Pérez</td>
+                        <td>17-07-2026</td>
+                        <td>08:00 AM</td>
+                        <td>18:05 PM</td>
+                    </tr>
+                    <tr>
+                        <td>18.111.222-K</td>
+                        <td>María Gómez</td>
+                        <td>17-07-2026</td>
+                        <td>08:15 AM</td>
+                        <td>18:00 PM</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script>
+        // Lógica simple para navegar entre pantallas
+        function cambiarPantalla(idPantalla, elementoBoton) {
+            // Ocultar todas las pantallas
+            const pantallas = document.querySelectorAll('.screen');
+            pantallas.forEach(p => p.classList.remove('active'));
+
+            // Mostrar la seleccionada
+            document.getElementById(idPantalla).classList.add('active');
+
+            // Cambiar el color del botón activo
+            const botones = document.querySelectorAll('.nav-btn');
+            botones.forEach(b => b.classList.remove('active'));
+            elementoBoton.classList.add('active');
+        }
+
+        function iniciarSesion() {
+            document.getElementById('pantalla-login').classList.remove('active');
+            document.getElementById('menu-lateral').style.display = 'flex';
+            document.getElementById('pantalla-dashboard').classList.add('active');
+        }
+
+        function cerrarSesion() {
+            document.getElementById('menu-lateral').style.display = 'none';
+            const pantallas = document.querySelectorAll('.screen');
+            pantallas.forEach(p => p.classList.remove('active'));
+            document.getElementById('pantalla-login').classList.add('active');
+        }
+    </script>
+</body>
+
+</html>
