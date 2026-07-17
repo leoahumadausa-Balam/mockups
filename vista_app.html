@@ -12,17 +12,17 @@
             --bg-body: #0b0f19;
             --bg-phone: #0f172a;
             --phone-border: #1e293b;
-            
+
             --color-orange-start: #ff5a36;
             --color-orange-end: #ff8a5c;
             --color-blue-start: #00b4db;
             --color-blue-end: #0083b0;
             --color-green-start: #11998e;
             --color-green-end: #38ef7d;
-            
+
             --text-primary: #f8fafc;
             --text-secondary: #94a3b8;
-            
+
             --glass-bg: rgba(30, 41, 59, 0.7);
             --glass-border: rgba(255, 255, 255, 0.08);
         }
@@ -33,7 +33,7 @@
             align-items: center;
             min-height: 100vh;
             background-color: var(--bg-body);
-            background-image: 
+            background-image:
                 radial-gradient(at 30% 20%, rgba(255, 90, 54, 0.06) 0px, transparent 40%),
                 radial-gradient(at 70% 80%, rgba(0, 180, 219, 0.06) 0px, transparent 40%);
             font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -50,7 +50,7 @@
             overflow: hidden;
             position: relative;
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6),
-                        0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+                0 0 0 1px rgba(255, 255, 255, 0.05) inset;
             color: var(--text-primary);
         }
 
@@ -289,10 +289,10 @@
             align-items: center;
             justify-content: center;
             border: 1px solid var(--glass-border);
-            background-image: 
-                radial-gradient(rgba(255,255,255,0.08) 1px, transparent 0),
-                linear-gradient(rgba(255,255,255,0.04) 1px, transparent 0),
-                linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 0);
+            background-image:
+                radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 0),
+                linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 0);
             background-size: 8px 8px, 20px 20px, 20px 20px;
             color: var(--text-secondary);
             font-size: 13px;
@@ -331,8 +331,15 @@
         }
 
         @keyframes bounce-pin {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-6px); }
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-6px);
+            }
         }
 
         .map-label {
@@ -344,7 +351,7 @@
             border: 1px solid var(--glass-border);
             color: var(--color-blue-start);
             font-weight: 600;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
             pointer-events: none;
         }
 
@@ -370,8 +377,13 @@
         }
 
         @keyframes pulse-glow {
-            0% { box-shadow: 0 4px 15px rgba(56, 239, 125, 0.05); }
-            100% { box-shadow: 0 4px 15px rgba(56, 239, 125, 0.2); }
+            0% {
+                box-shadow: 0 4px 15px rgba(56, 239, 125, 0.05);
+            }
+
+            100% {
+                box-shadow: 0 4px 15px rgba(56, 239, 125, 0.2);
+            }
         }
 
         /* Pantalla Completada */
@@ -398,8 +410,15 @@
         }
 
         @keyframes float-trophy {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-8px); }
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
         }
 
         .trophy-svg {
@@ -489,8 +508,16 @@
         }
 
         @keyframes pulse-dot {
-            0% { transform: scale(0.8); opacity: 0.5; }
-            100% { transform: scale(1.3); opacity: 1; box-shadow: 0 0 12px var(--color-orange-start); }
+            0% {
+                transform: scale(0.8);
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: scale(1.3);
+                opacity: 1;
+                box-shadow: 0 0 12px var(--color-orange-start);
+            }
         }
     </style>
 </head>
@@ -503,15 +530,29 @@
         <div class="status-bar">
             <span>9:41</span>
             <div class="status-icons">
-                <svg width="15" height="12" viewBox="0 0 17 12"><rect x="0" y="9" width="2" height="3" rx="0.5" fill="currentColor"/><rect x="4" y="7" width="2" height="5" rx="0.5" fill="currentColor"/><rect x="8" y="4" width="2" height="8" rx="0.5" fill="currentColor"/><rect x="12" y="1" width="2" height="11" rx="0.5" fill="currentColor"/></svg>
-                <svg width="14" height="12" viewBox="0 0 16 12"><path d="M8 12a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm-4.5-5a6.5 6.5 0 0 1 9 0 .5.5 0 0 1-.7.7 5.5 5.5 0 0 0-7.6 0 .5.5 0 0 1-.7-.7zm-3-3a10.5 10.5 0 0 1 15 0 .5.5 0 0 1-.7.7 9.5 9.5 0 0 0-13.6 0 .5.5 0 0 1-.7-.7z" fill="currentColor"/></svg>
-                <svg width="22" height="12" viewBox="0 0 24 12"><rect x="1" y="1" width="18" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="3" width="11" height="6" rx="1.5" fill="currentColor"/><path d="M21 4v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <svg width="15" height="12" viewBox="0 0 17 12">
+                    <rect x="0" y="9" width="2" height="3" rx="0.5" fill="currentColor" />
+                    <rect x="4" y="7" width="2" height="5" rx="0.5" fill="currentColor" />
+                    <rect x="8" y="4" width="2" height="8" rx="0.5" fill="currentColor" />
+                    <rect x="12" y="1" width="2" height="11" rx="0.5" fill="currentColor" />
+                </svg>
+                <svg width="14" height="12" viewBox="0 0 16 12">
+                    <path
+                        d="M8 12a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm-4.5-5a6.5 6.5 0 0 1 9 0 .5.5 0 0 1-.7.7 5.5 5.5 0 0 0-7.6 0 .5.5 0 0 1-.7-.7zm-3-3a10.5 10.5 0 0 1 15 0 .5.5 0 0 1-.7.7 9.5 9.5 0 0 0-13.6 0 .5.5 0 0 1-.7-.7z"
+                        fill="currentColor" />
+                </svg>
+                <svg width="22" height="12" viewBox="0 0 24 12">
+                    <rect x="1" y="1" width="18" height="10" rx="3" fill="none" stroke="currentColor"
+                        stroke-width="1.5" />
+                    <rect x="3" y="3" width="11" height="6" rx="1.5" fill="currentColor" />
+                    <path d="M21 4v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
             </div>
         </div>
 
         <!-- Contenedor de Pantallas -->
         <div class="screens-container">
-            
+
             <!-- 1. Pantalla Inicio -->
             <div id="inicio" class="screen active">
                 <div class="header header-main">
@@ -520,7 +561,9 @@
                 <div class="content">
                     <h3>¿Qué buscas hoy?</h3>
                     <button class="btn-profile" onclick="goToScreen('turista')">🚴 Soy Turista</button>
-                    <button class="btn-profile" style="background: linear-gradient(135deg, var(--color-orange-start), var(--color-orange-end)); color: white; border: none; box-shadow: 0 4px 14px rgba(255, 90, 54, 0.3);" onclick="goToScreen('local')">🏙️ Soy Local</button>
+                    <button class="btn-profile"
+                        style="background: linear-gradient(135deg, var(--color-orange-start), var(--color-orange-end)); color: white; border: none; box-shadow: 0 4px 14px rgba(255, 90, 54, 0.3);"
+                        onclick="goToScreen('local')">🏙️ Soy Local</button>
                 </div>
             </div>
 
@@ -528,19 +571,26 @@
             <div id="turista" class="screen">
                 <div class="header header-turista">
                     <button class="back-btn" onclick="goBack()">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="19" y1="12" x2="5" y2="12" />
+                            <polyline points="12 19 5 12 12 5" />
+                        </svg>
                     </button>
                     <h1>Modo Turista</h1>
                 </div>
                 <div class="content">
-                    <div class="map-placeholder" onclick="showAchievement('Ruta Turística', '✓', 'Tour Completado', false)">
+                    <div class="map-placeholder"
+                        onclick="showAchievement('Ruta Turística', '✓', 'Tour Completado', false)">
                         <span class="map-label">Mapa</span>
                     </div>
-                    <div class="route-card" style="border-color: var(--color-blue-start)" onclick="showAchievement('el Cerro San Cristóbal', '✓', 'Lugar Visitado', false)">
+                    <div class="route-card" style="border-color: var(--color-blue-start)"
+                        onclick="showAchievement('el Cerro San Cristóbal', '✓', 'Lugar Visitado', false)">
                         <h4>Cerro San Cristóbal</h4>
                         <small>🎧 Audioguía GPS Activa</small>
                     </div>
-                    <div class="route-card" style="border-color: var(--color-blue-start)" onclick="showAchievement('el Palacio La Moneda', '✓', 'Lugar Visitado', false)">
+                    <div class="route-card" style="border-color: var(--color-blue-start)"
+                        onclick="showAchievement('el Palacio La Moneda', '✓', 'Lugar Visitado', false)">
                         <h4>Palacio La Moneda</h4>
                         <small>🎧 Audioguía 3 idiomas</small>
                     </div>
@@ -551,7 +601,11 @@
             <div id="local" class="screen">
                 <div class="header header-local">
                     <button class="back-btn" onclick="goBack()">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="19" y1="12" x2="5" y2="12" />
+                            <polyline points="12 19 5 12 12 5" />
+                        </svg>
                     </button>
                     <h1>Modo Local</h1>
                 </div>
@@ -559,11 +613,13 @@
                     <div class="points-badge">
                         <span>🏆 1,450 pts | Ranking #12</span>
                     </div>
-                    <div class="route-card" style="border-color: var(--color-green-start)" onclick="showAchievement('los Murales San Miguel', '+300', 'Puntos de Explorador', true)">
+                    <div class="route-card" style="border-color: var(--color-green-start)"
+                        onclick="showAchievement('los Murales San Miguel', '+300', 'Puntos de Explorador', true)">
                         <h4>Murales San Miguel</h4>
                         <small style="color: var(--color-green-end)">+300 pts</small>
                     </div>
-                    <div class="route-card" style="border-color: var(--color-green-start)" onclick="showAchievement('los Cafés Barrio Italia', '+500', 'Puntos de Explorador', true)">
+                    <div class="route-card" style="border-color: var(--color-green-start)"
+                        onclick="showAchievement('los Cafés Barrio Italia', '+500', 'Puntos de Explorador', true)">
                         <h4>Cafés Barrio Italia</h4>
                         <small style="color: var(--color-green-end)">+500 pts</small>
                     </div>
@@ -574,7 +630,11 @@
             <div id="completada" class="screen">
                 <div class="content content-completed">
                     <button class="back-btn back-btn-dark" onclick="goBack()">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="19" y1="12" x2="5" y2="12" />
+                            <polyline points="12 19 5 12 12 5" />
+                        </svg>
                     </button>
                     <!-- Trofeo SVG Dorado -->
                     <div class="trophy-container">
@@ -600,8 +660,10 @@
                             <!-- Tallo -->
                             <path d="M46 60 h8 v6 h-8 z" fill="url(#gold-dark)" />
                             <!-- Orejas/Asas -->
-                            <path d="M30 35 h-5 c-5 0, -5 12, 0 12 h5" fill="none" stroke="url(#gold-grad)" stroke-width="4" stroke-linecap="round" />
-                            <path d="M70 35 h5 c5 0, 5 12, 0 12 h-5" fill="none" stroke="url(#gold-grad)" stroke-width="4" stroke-linecap="round" />
+                            <path d="M30 35 h-5 c-5 0, -5 12, 0 12 h5" fill="none" stroke="url(#gold-grad)"
+                                stroke-width="4" stroke-linecap="round" />
+                            <path d="M70 35 h5 c5 0, 5 12, 0 12 h-5" fill="none" stroke="url(#gold-grad)"
+                                stroke-width="4" stroke-linecap="round" />
                             <!-- Destellos de estrellas -->
                             <path d="M28 22 l2 2 l2 -2 l-2 -2 z" fill="#fff" />
                             <path d="M72 25 l1.5 1.5 l1.5 -1.5 l-1.5 -1.5 z" fill="#fff" />
@@ -610,16 +672,17 @@
 
                     <h2 class="title-completed">¡Ruta Completada!</h2>
                     <p class="subtitle-completed">Descubriste los Murales de San Miguel</p>
-                    
+
                     <div class="points-completed-container">
                         <span class="points-plus">+</span>
                         <span class="points-val">300</span>
                     </div>
-                    
+
                     <p class="points-label-completed">Puntos de Explorador</p>
-                    
-                    <button class="btn-profile btn-completed" onclick="claimPoints()">Reclamar Puntos y Ver Ranking</button>
-                    
+
+                    <button class="btn-profile btn-completed" onclick="claimPoints()">Reclamar Puntos y Ver
+                        Ranking</button>
+
                     <div class="sync-footer">
                         <span class="sync-dot"></span>
                         <span>Sincronizando con Smartwatch...</span>
@@ -672,19 +735,19 @@
         function showAchievement(routeTitle, value, label, isLocal) {
             // Actualiza el subtítulo descriptivo
             document.querySelector('.subtitle-completed').textContent = `Descubriste ${routeTitle}`;
-            
+
             // Actualiza el valor central de forma limpia (+300, +500 o ✓)
             const pointsContainer = document.querySelector('.points-completed-container');
             const syncDot = document.querySelector('.sync-dot');
             const syncFooter = document.querySelector('.sync-footer');
-            
+
             if (value.startsWith('+')) {
                 pointsContainer.innerHTML = `<span class="points-plus">+</span><span class="points-val">${value.slice(1)}</span>`;
                 // Restauramos degradado coral para puntos locales
                 pointsContainer.style.background = 'linear-gradient(135deg, var(--color-orange-start), var(--color-orange-end))';
                 pointsContainer.style.webkitBackgroundClip = 'text';
                 pointsContainer.style.webkitTextFillColor = 'transparent';
-                
+
                 // Color naranja para el indicador de sincronización
                 syncDot.style.backgroundColor = 'var(--color-orange-start)';
                 syncDot.style.boxShadow = '0 0 8px var(--color-orange-start)';
@@ -695,16 +758,16 @@
                 pointsContainer.style.background = 'linear-gradient(135deg, var(--color-blue-start), var(--color-blue-end))';
                 pointsContainer.style.webkitBackgroundClip = 'text';
                 pointsContainer.style.webkitTextFillColor = 'transparent';
-                
+
                 // Color azul para el indicador de sincronización (o lo ocultamos si no aplica)
                 syncDot.style.backgroundColor = 'var(--color-blue-start)';
                 syncDot.style.boxShadow = '0 0 8px var(--color-blue-start)';
                 syncFooter.style.display = 'flex';
             }
-            
+
             // Actualiza la etiqueta inferior
             document.querySelector('.points-label-completed').textContent = label;
-            
+
             // Configura el botón principal de acuerdo al rol
             const actionBtn = document.querySelector('.btn-completed');
             if (isLocal) {
@@ -720,7 +783,7 @@
                 actionBtn.style.background = 'linear-gradient(135deg, var(--color-blue-start), var(--color-blue-end))';
                 actionBtn.style.boxShadow = '0 8px 20px rgba(0, 180, 219, 0.3)';
             }
-            
+
             goToScreen('completada');
         }
 
@@ -729,16 +792,16 @@
             const nextScreen = document.getElementById('local');
             const homeScreen = document.getElementById('inicio');
             const turistaScreen = document.getElementById('turista');
-            
+
             currentScreen.classList.remove('active');
             turistaScreen.classList.remove('active', 'hidden-left');
-            
+
             homeScreen.classList.remove('active');
             homeScreen.classList.add('hidden-left');
-            
+
             nextScreen.classList.remove('hidden-left');
             nextScreen.classList.add('active');
-            
+
             screenHistory = ['inicio', 'local'];
         }
 
@@ -747,16 +810,16 @@
             const nextScreen = document.getElementById('turista');
             const homeScreen = document.getElementById('inicio');
             const localScreen = document.getElementById('local');
-            
+
             currentScreen.classList.remove('active');
             localScreen.classList.remove('active', 'hidden-left');
-            
+
             homeScreen.classList.remove('active');
             homeScreen.classList.add('hidden-left');
-            
+
             nextScreen.classList.remove('hidden-left');
             nextScreen.classList.add('active');
-            
+
             screenHistory = ['inicio', 'turista'];
         }
     </script>
