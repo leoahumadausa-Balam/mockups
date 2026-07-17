@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prototipo Siglo XXI</title>
+    <style>
+        :root {
+            --brand: #d97706;
+            --dark: #1f2937;
+            --light: #f3f4f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            background: var(--light);
+            color: var(--dark);
+        }
+
+        /* Simulador de Roles */
+        .role-selector {
+            background: var(--dark);
+            padding: 15px;
+            text-align: center;
+            color: white;
+        }
+
+        .role-btn {
+            background: #374151;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 0 5px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .role-btn:hover {
+            background: var(--brand);
+        }
+
+        .view {
+            display: none;
+            padding: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        /* VISTA CLIENTE */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .food-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-order {
+            background: var(--brand);
+            color: white;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        /* VISTA COCINA (Kanban) */
+        .kanban {
+            display: flex;
+            gap: 20px;
+        }
+
+        .col {
+            flex: 1;
+            background: #e5e7eb;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .col h3 {
+            text-align: center;
+            margin-top: 0;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--dark);
+        }
+
+        .ticket {
+            background: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-left: 5px solid var(--brand);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        /* VISTA ADMIN (CRUD Usuarios) */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        th,
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: var(--dark);
+            color: white;
+        }
+
+        .action-btn {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            color: white;
+        }
+
+        .edit {
+            background: #3b82f6;
+        }
+
+        .delete {
+            background: #ef4444;
+        }
+
+        /* Ayuda / Soporte */
+        .help-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--brand);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="role-selector">
+        <strong>Simular Vista:</strong>
+        <button class="role-btn" onclick="showView('cliente')">📱 App Cliente (Mesa)</button>
+        <button class="role-btn" onclick="showView('cocina')">🍳 Tablero Cocina</button>
+        <button class="role-btn" onclick="showView('admin')">⚙️ Admin (Seguridad/CRUD)</button>
+    </div>
+
+    <!-- VISTA CLIENTE -->
+    <div id="cliente" class="view active">
+        <h2>Menú Digital - Mesa 4</h2>
+        <div class="menu-grid">
+            <div class="food-card">
+                <h3 style="margin:0;">Pastel de Choclo</h3>
+                <p style="color: var(--brand); font-weight: bold; font-size: 20px;">$8.500</p>
+                <button class="btn-order">Añadir al Pedido</button>
+            </div>
+            <div class="food-card">
+                <h3 style="margin:0;">Cazuela de Vacuno</h3>
+                <p style="color: var(--brand); font-weight: bold; font-size: 20px;">$7.900</p>
+                <button class="btn-order">Añadir al Pedido</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- VISTA COCINA -->
+    <div id="cocina" class="view">
+        <h2>Tablero de Ejecución (Orden Algorítmico)</h2>
+        <div class="kanban">
+            <div class="col">
+                <h3 style="border-color: #ef4444;">Pendientes</h3>
+                <div class="ticket"><strong>Mesa 4</strong><br>1x Pastel de Choclo<br><small
+                        style="color:red;">Prioridad Alta - Llegó hace 10m</small></div>
+            </div>
+            <div class="col">
+                <h3 style="border-color: #eab308;">Preparando</h3>
+                <div class="ticket"><strong>Mesa 2</strong><br>2x Cazuela<br><em>Chef: Marcos</em></div>
+            </div>
+            <div class="col">
+                <h3 style="border-color: #22c55e;">Listos (Llamar Garzón)</h3>
+                <div class="ticket"><strong>Mesa 7</strong><br>1x Lomo a lo Pobre<br><button class="action-btn edit"
+                        style="width:100%; margin-top:10px;">🔔 Notificar a Garzón</button></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- VISTA ADMIN -->
+    <div id="admin" class="view">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h2>Gestión y Seguridad de Usuarios (CRUD)</h2>
+            <button class="btn-order" style="width: auto; padding: 10px 20px;">+ Nuevo Usuario</button>
+        </div>
+        <table>
+            <tr>
+                <th>Nombre</th>
+                <th>Rol (RBAC)</th>
+                <th>Estado Seguridad</th>
+                <th>Acciones</th>
+            </tr>
+            <tr>
+                <td>José (Dueño)</td>
+                <td>Administrador</td>
+                <td><span style="color:green;">Activo - Cifrado ON</span></td>
+                <td><button class="action-btn edit">Editar</button> <button class="action-btn delete">Bloquear</button>
+                </td>
+            </tr>
+            <tr>
+                <td>Marcos Chef</td>
+                <td>Cocina</td>
+                <td><span style="color:green;">Activo - Cifrado ON</span></td>
+                <td><button class="action-btn edit">Editar</button> <button class="action-btn delete">Bloquear</button>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- BOTÓN DE SOPORTE TRANSVERSAL -->
+    <div class="help-btn" title="Soporte y Ayuda">❓</div>
+
+    <script>
+        function showView(viewId) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.getElementById(viewId).classList.add('active');
+        }
+    </script>
+</body>
+
+</html>
